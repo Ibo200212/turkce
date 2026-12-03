@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türkçe Öğreniyorum</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --kart: #ffffff; --yazi: #1f2328; --soluk: #6b7280;
+    --ana: #c8102e; --ana-koyu: #9e0c24; --yesil: #15803d; --yesil-acik: #dcfce7;
+    --kirmizi: #b91c1c; --kirmizi-acik: #fee2e2; --sari-acik: #fef3c7; --cizgi: #e5e2da;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--yazi); }
+  header { background: var(--ana); color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+  header h1 { margin: 0; font-size: 18px; }
+  header button { background: transparent; border: 1px solid rgba(255,255,255,.6); color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 14px; }
+  main { max-width: 560px; margin: 0 auto; padding: 16px; }
+  .gizli { display: none !important; }
+  .kutu { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+  .kk { color: var(--soluk); font-size: 14px; }
+  label { display: block; font-weight: 600; margin: 12px 0 6px; }
+  select, input[type=text], input[type=password] { width: 100%; font-size: 18px; padding: 12px; border: 1px solid #cfcabd; border-radius: 10px; background: #fff; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px; font-size: 17px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+  .btn-ana { background: var(--ana); color: #fff; }
+  .btn-ana:active { background: var(--ana-koyu); }
+  .btn-ikincil { background: #ece8de; color: var(--yazi); }
+  .btn:disabled { opacity: .5; }
+  .hafta-baslik { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--soluk); margin: 18px 4px 8px; }
+  .konu { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .konu b { font-size: 18px; }
+  .ilerleme { height: 6px; background: #ece8de; border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  .ilerleme > div { height: 100%; background: var(--yesil); }
+  .izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .izgara .btn { margin: 0; padding: 18px 8px; }
+  .izgara .btn small { display: block; font-weight: 400; font-size: 13px; color: var(--soluk); margin-top: 4px; }
+  .sayac { color: var(--soluk); font-size: 14px; text-align: center; margin-bottom: 8px; }
+  .kelime { font-size: 34px; font-weight: 700; text-align: center; margin: 10px 0; word-break: break-word; }
+  .anlam { font-size: 22px; text-align: center; color: #374151; }
+  .not { background: var(--sari-acik); border-radius: 10px; padding: 10px 12px; margin-top: 12px; font-size: 15px; }
+  .ses { display: block; margin: 0 auto; font-size: 30px; background: #ece8de; border: 0; border-radius: 50%; width: 64px; height: 64px; cursor: pointer; }
+  .secenek { display: block; width: 100%; text-align: left; font-size: 19px; padding: 14px; margin-top: 10px; border: 2px solid var(--cizgi); background: #fff; border-radius: 12px; cursor: pointer; }
+  .secenek.dogru { border-color: var(--yesil); background: var(--yesil-acik); }
+  .secenek.yanlis { border-color: var(--kirmizi); background: var(--kirmizi-acik); }
+  .donut { border-radius: 12px; padding: 14px; margin-top: 14px; font-size: 16px; }
+  .donut.dogru { background: var(--yesil-acik); color: #14532d; }
+  .donut.yanlis { background: var(--kirmizi-acik); color: #7f1d1d; }
+  .donut.yakin { background: var(--sari-acik); color: #78350f; }
+  .donut b { font-size: 18px; }
+  .harfler { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .harfler button { flex: 1; min-width: 40px; font-size: 20px; padding: 8px 0; border: 1px solid #cfcabd; background: #fff; border-radius: 8px; }
+  .mik { display: block; margin: 16px auto 0; width: 96px; height: 96px; border-radius: 50%; border: 0; font-size: 40px; background: var(--ana); color: #fff; cursor: pointer; }
+  .mik.dinliyor { animation: nabiz 1s infinite; }
+  @keyframes nabiz { 0%,100% { box-shadow: 0 0 0 0 rgba(200,16,46,.5); } 50% { box-shadow: 0 0 0 16px rgba(200,16,46,0); } }
+  .fark { font-size: 24px; letter-spacing: .03em; }
+  .fark .k { background: #fca5a5; border-radius: 3px; }
+  .hata { color: var(--kirmizi); margin-top: 10px; }
+  .durum { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 13px; opacity: .85; }
+  ul.liste { padding-left: 20px; }
+  ul.liste li { margin: 6px 0; font-size: 17px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🇹🇷 Türkçe Öğreniyorum</h1>
+  <button id="cikisBtn" class="gizli" type="button">Çıkış</button>
+</header>
+
+<main>
+  <!-- GİRİŞ -->
+  <section id="ekranGiris">
+    <div class="kutu">
+      <label for="adSec">Adınızı seçin <span class="kk">/ Атыңызды таңдаңыз</span></label>
+      <select id="adSec"><option value="">Yükleniyor…</option></select>
+      <label for="pinGir">PIN kodu <span class="kk">/ PIN код</span></label>
+      <input id="pinGir" type="password" inputmode="numeric" autocomplete="off" maxlength="8">
+      <button id="girisBtn" class="btn btn-ana" type="button">Giriş <span class="kk" style="color:#fde">/ Кіру</span></button>
+      <div id="girisHata" class="hata"></div>
+    </div>
+  </section>
+
+  <!-- KONULAR -->
+  <section id="ekranKonular" class="gizli">
+    <p id="selam" style="font-size:18px;margin:4px 4px 0"></p>
+    <div id="konuListesi"></div>
+  </section>
+
+  <!-- ALIŞTIRMA SEÇ -->
+  <section id="ekranSec" class="gizli">
+    <div class="kutu">
+      <div class="kk" id="secHafta"></div>
+      <div style="font-size:24px;font-weight:700" id="secKonu"></div>
+      <div class="kk" id="secSayi"></div>
+    </div>
+    <div class="izgara">
+      <button class="btn btn-ikincil" data-alistirma="Kart" type="button">📇 Kartlar<small>Карточкалар</small></button>
+      <button class="btn btn-ikincil" data-alistirma="Anlam" type="button">✅ Anlamını seç<small>Мағынасын таңда</small></button>
+      <button class="btn btn-ikincil" data-alistirma="Yaz" type="button">✍️ Dinle ve yaz<small>Тыңда да жаз</small></button>
+      <button class="btn btn-ikincil" data-alistirma="Soyle" type="button">🎤 Söyle<small>Айтып көр</small></button>
+    </div>
+    <button class="btn btn-ikincil" id="geriKonular" type="button">← Konular</button>
+  </section>
+
+  <!-- ALIŞTIRMA -->
+  <section id="ekranAlistirma" class="gizli">
+    <div class="sayac" id="sayac"></div>
+    <div class="kutu" id="alistirmaAlani"></div>
+    <button class="btn btn-ikincil" id="bitirBtn" type="button">Bitir / Аяқтау</button>
+  </section>
+
+  <!-- SONUÇ -->
+  <section id="ekranSonuc" class="gizli">
+    <div class="kutu" id="sonucAlani"></div>
+    <button class="btn btn-ana" id="tekrarBtn" type="button">Yanlışları tekrar et / Қателерді қайтала</button>
+    <button class="btn btn-ikincil" id="sonucGeri" type="button">← Alıştırmalar</button>
+  </section>
+</main>
+<div id="durum" class="durum gizli"></div>
+
+<script>
+// ======== AYAR: Apps Script "Web uygulaması" adresini buraya yapıştırın ========
+const API_URL = 'https://script.google.com/macros/s/AKfycbytkUid9U7EnpTRwaiksFcZFfHCLVB-wdO1w5hLsbyqHt7ctR0e8waJ0pqEhP0UehWjow/exec';
+// ===============================================================================
+
+const $ = (id) => document.getElementById(id);
+const durum = { ad: '', pin: '', kelimeler: [], konu: null, alistirma: '', sira: [], i: 0, sonuclar: [], yanlislar: [] };
+let kuyruk = [];
+
+// ---------- Güvenli yerel depolama ----------
+const depo = {
+  al(k, vars) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : vars; } catch (e) { return vars; } },
+  koy(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  sil(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+// ---------- Sunucu ----------
+async function apiGet(params) {
+  const r = await fetch(API_URL + '?' + new URLSearchParams(params));
+  return r.json();
+}
+async function apiPost(veri) {
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(veri) });
+  return r.json();
+}
+function durumGoster(metin, sure) {
+  const d = $('durum'); d.textContent = metin; d.classList.remove('gizli');
+  clearTimeout(durumGoster.t); durumGoster.t = setTimeout(() => d.classList.add('gizli'), sure || 2000);
+}
+
+// ---------- Kayıt kuyruğu (internet kesilirse kaybolmaz) ----------
+function kaydet(kayit) {
+  kayit.zaman = new Date().toISOString();
+  kuyruk.push(kayit);
+  depo.koy('kuyruk_' + durum.ad, kuyruk);
+  clearTimeout(kaydet.t);
+  kaydet.t = setTimeout(gonder, 1500);
+}
+let gonderiliyor = false;
+async function gonder() {
+  if (gonderiliyor || !kuyruk.length || !durum.ad) return;
+  gonderiliyor = true;
+  const paket = kuyruk.slice(0, 100);
+  try {
+    const c = await apiPost({ islem: 'kaydet', ad: durum.ad, pin: durum.pin, kayitlar: paket });
+    if (c.ok) {
+      kuyruk = kuyruk.slice(paket.length);
+      depo.koy('kuyruk_' + durum.ad, kuyruk);
+    }
+  } catch (e) { /* sonra tekrar denenecek */ }
+  gonderiliyor = false;
+  if (kuyruk.length) setTimeout(gonder, 10000);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') gonder(); });
+
+// ---------- Ses (Türkçe okuma) ----------
+let trSes = null;
+function sesSec() {
+  if (!('speechSynthesis' in window)) return;
+  const sesler = speechSynthesis.getVoices();
+  trSes = sesler.find(v => v.lang && v.lang.toLowerCase().startsWith('tr')) || null;
+}
+if ('speechSynthesis' in window) { sesSec(); speechSynthesis.onvoiceschanged = sesSec; }
+function oku(metin) {
+  if (!('speechSynthesis' in window)) { durumGoster('Bu telefonda sesli okuma yok'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(metin);
+  u.lang = 'tr-TR'; u.rate = 0.85;
+  if (trSes) u.voice = trSes;
+  speechSynthesis.speak(u);
+}
+
+// ---------- Metin karşılaştırma ----------
+function temizle(s) {
+  return String(s).toLocaleLowerCase('tr-TR').replace(/[.,!?;:'"’…()\-]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function harfsiz(s) { // Türkçe harfleri sadeleştir (ş→s vb.)
+  return temizle(s).replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/â/g, 'a');
+}
+function mesafe(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function benzerlik(a, b) { const m = Math.max(a.length, b.length) || 1; return 1 - mesafe(a, b) / m; }
+// Doğru kelimede, öğrencinin kaçırdığı/yanlış yazdığı harfleri işaretle (LCS)
+function farkGoster(dogru, verilen) {
+  const a = dogru, b = verilen.toLocaleLowerCase('tr-TR'), al = a.toLocaleLowerCase('tr-TR');
+  const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--)
+    L[i][j] = al[i] === b[j] ? L[i+1][j+1] + 1 : Math.max(L[i+1][j], L[i][j+1]);
+  const kap = document.createElement('span'); kap.className = 'fark';
+  let i = 0, j = 0;
+  while (i < a.length) {
+    const s = document.createElement('span'); s.textContent = a[i];
+    if (j < b.length && al[i] === b[j]) { i++; j++; }
+    else if (j < b.length && L[i][j+1] >= L[i+1][j]) { j++; continue; }
+    else { s.className = 'k'; i++; }
+    kap.appendChild(s);
+  }
+  return kap;
+}
+
+// ---------- Ekranlar ----------
+function ekran(ad) {
+  ['ekranGiris', 'ekranKonular', 'ekranSec', 'ekranAlistirma', 'ekranSonuc'].forEach(e => $(e).classList.toggle('gizli', e !== ad));
+  $('cikisBtn').classList.toggle('gizli', ad === 'ekranGiris');
+  window.scrollTo(0, 0);
+}
+function el(etiket, ozellik, ...cocuklar) {
+  const e = document.createElement(etiket);
+  Object.entries(ozellik || {}).forEach(([k, v]) => { if (k === 'onclick') e.onclick = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v); });
+  cocuklar.forEach(c => c && e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+  return e;
+}
+
+// ---------- Giriş ----------
+async function ogrencileriYukle() {
+  if (API_URL.startsWith('BURAYA')) { $('girisHata').textContent = 'Kurulum eksik: API_URL ayarlanmamış.'; return; }
+  try {
+    const c = await apiGet({ islem: 'ogrenciler' });
+    const s = $('adSec'); s.textContent = '';
+    s.appendChild(el('option', { value: '', text: '— seçin / таңдаңыз —' }));
+    (c.ogrenciler || []).forEach(ad => s.appendChild(el('option', { value: ad, text: ad })));
+    const k = depo.al('giris', null);
+    if (k) { s.value = k.ad; $('pinGir').value = k.pin; girisYap(true); }
+  } catch (e) { $('girisHata').textContent = 'Bağlantı hatası. İnterneti kontrol edin. / Интернетті тексеріңіз.'; }
+}
+async function girisYap(sessiz) {
+  const ad = $('adSec').value, pin = $('pinGir').value.trim();
+  if (!ad || !pin) { $('girisHata').textContent = 'Ad ve PIN gerekli.'; return; }
+  $('girisBtn').disabled = true; $('girisHata').textContent = '';
+  try {
+    const c = await apiPost({ islem: 'giris', ad, pin });
+    if (!c.ok) { $('girisHata').textContent = c.hata === 'Ad veya PIN yanlış' ? 'Ad veya PIN yanlış. / Аты не PIN қате.' : 'Sunucu hatası: ' + (c.hata || 'bilinmiyor'); depo.sil('giris'); return; }
+    durum.ad = ad; durum.pin = pin; durum.kelimeler = c.kelimeler || [];
+    depo.koy('giris', { ad, pin });
+    kuyruk = depo.al('kuyruk_' + ad, []);
+    gonder();
+    konulariGoster();
+  } catch (e) {
+    if (!sessiz) $('girisHata').textContent = 'Bağlantı hatası. Tekrar deneyin.';
+  } finally { $('girisBtn').disabled = false; }
+}
+$('girisBtn').onclick = () => girisYap(false);
+$('pinGir').addEventListener('keydown', e => { if (e.key === 'Enter') girisYap(false); });
+$('cikisBtn').onclick = async () => { await gonder(); depo.sil('giris'); durum.ad = ''; $('pinGir').value = ''; ekran('ekranGiris'); };
+
+// ---------- Konular ----------
+function ilerlemeAnahtari(konuAd) { return 'ilerleme_' + durum.ad + '_' + konuAd; }
+function konulariGoster() {
+  $('selam').textContent = 'Merhaba, ' + durum.ad + '! 👋';
+  const kap = $('konuListesi'); kap.textContent = '';
+  const gruplar = {};
+  durum.kelimeler.forEach(k => { const a = k.hafta + '|' + k.konu; (gruplar[a] = gruplar[a] || { hafta: k.hafta, konu: k.konu, kelimeler: [] }).kelimeler.push(k); });
+  const liste = Object.values(gruplar).sort((a, b) => b.hafta - a.hafta);
+  if (!liste.length) kap.appendChild(el('div', { class: 'kutu', text: 'Henüz konu eklenmedi.' }));
+  let sonHafta = null;
+  liste.forEach(g => {
+    if (g.hafta !== sonHafta) { kap.appendChild(el('div', { class: 'hafta-baslik', text: g.hafta + '. hafta / ' + g.hafta + '-апта' })); sonHafta = g.hafta; }
+    const bilinen = depo.al(ilerlemeAnahtari(g.konu), {});
+    const oran = Math.round(100 * g.kelimeler.filter(k => bilinen[k.tr]).length / g.kelimeler.length);
+    const bar = el('div', { class: 'ilerleme' }, el('div', { style: 'width:' + oran + '%' }));
+    const kutu = el('div', { class: 'kutu konu', onclick: () => konuSec(g) },
+      el('div', { style: 'flex:1' }, el('b', { text: g.konu }), el('div', { class: 'kk', text: g.kelimeler.length + ' kelime · %' + oran + ' öğrenildi' }), bar),
+      el('span', { style: 'font-size:22px;margin-left:10px', text: '›' }));
+    kap.appendChild(kutu);
+  });
+  ekran('ekranKonular');
+}
+function konuSec(g) {
+  durum.konu = g;
+  $('secHafta').textContent = g.hafta + '. hafta';
+  $('secKonu').textContent = g.konu;
+  $('secSayi').textContent = g.kelimeler.length + ' kelime';
+  ekran('ekranSec');
+}
+$('geriKonular').onclick = konulariGoster;
+document.querySelectorAll('[data-alistirma]').forEach(b => b.onclick = () => baslat(b.dataset.alistirma, durum.konu.kelimeler));
+
+// ---------- Alıştırma akışı ----------
+function karistir(d) { const a = d.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function baslat(tur, kelimeler) {
+  if (tur === 'Soyle' && !konusmaVar()) { durumGoster('Bu tarayıcıda konuşma tanıma yok. Chrome kullanın.', 4000); return; }
+  durum.alistirma = tur; durum.sira = karistir(kelimeler); durum.i = 0; durum.sonuclar = []; durum.yanlislar = [];
+  ekran('ekranAlistirma');
+  siradaki();
+}
+function siradaki() {
+  if (durum.i >= durum.sira.length) return bitir();
+  $('sayac').textContent = (durum.i + 1) + ' / ' + durum.sira.length;
+  const k = durum.sira[durum.i];
+  const alan = $('alistirmaAlani'); alan.textContent = '';
+  ({ Kart: kartGoster, Anlam: anlamGoster, Yaz: yazGoster, Soyle: soyleGoster })[durum.alistirma](k, alan);
+}
+function sonucIsle(k, sonuc, verilen) {
+  durum.sonuclar.push({ k, sonuc });
+  if (sonuc !== 'DOĞRU' && !durum.yanlislar.includes(k)) durum.yanlislar.push(k);
+  const bil = depo.al(ilerlemeAnahtari(k.konu), {});
+  if (sonuc === 'DOĞRU') bil[k.tr] = true; else delete bil[k.tr];
+  depo.koy(ilerlemeAnahtari(k.konu), bil);
+  kaydet({ hafta: k.hafta, konu: k.konu, kelime: k.tr, alistirma: durum.alistirma, sonuc, verilen: verilen || '', dogru: k.tr });
+}
+function ileriButonu(alan) {
+  const b = el('button', { class: 'btn btn-ana', type: 'button', text: 'Devam / Келесі →', onclick: () => { durum.i++; siradaki(); } });
+  alan.appendChild(b); b.focus();
+}
+function anlamBlok(k) {
+  const d = el('div');
+  d.appendChild(el('div', { class: 'anlam', text: k.kk }));
+  if (k.mn) d.appendChild(el('div', { class: 'kk', style: 'text-align:center', text: 'Moğolca: ' + k.mn }));
+  if (k.not) d.appendChild(el('div', { class: 'not', text: '💡 ' + k.not }));
+  return d;
+}
+function donut(tur, ...icerik) { return el('div', { class: 'donut ' + tur }, ...icerik); }
+
+// 1) Kartlar
+function kartGoster(k, alan) {
+  alan.appendChild(el('div', { class: 'kelime', text: k.tr }));
+  alan.appendChild(el('button', { class: 'ses', type: 'button', text: '🔊', onclick: () => oku(k.tr) }));
+  oku(k.tr);
+  const gizliAnlam = anlamBlok(k); gizliAnlam.classList.add('gizli');
+  alan.appendChild(gizliAnlam);
+  const goster = el('button', { class: 'btn btn-ikincil', type: 'button', text: 'Anlamını gör / Мағынасы', onclick: () => {
+    gizliAnlam.classList.remove('gizli'); goster.remove();
+    const izg = el('div', { class: 'izgara', style: 'margin-top:14px' },
+      el('button', { class: 'btn btn-ikincil', type: 'button', text: '🔁 Tekrar et', onclick: () => { sonucIsle(k, 'YANLIŞ'); durum.sira.push(k); durum.i++; siradaki(); } }),
+      el('button', { class: 'btn btn-ana', type: 'button', text: '👍 Biliyorum', onclick: () => { sonucIsle(k, 'DOĞRU'); durum.i++; siradaki(); } }));
+    alan.appendChild(izg);
+  }});
+  alan.appendChild(goster);
+}
+
+// 2) Anlamını seç
+function anlamGoster(k, alan) {
+  alan.appendChild(el('div', { class: 'kelime', text: k.tr }));
+  alan.appendChild(el('button', { class: 'ses', type: 'button', text: '🔊', onclick: () => oku(k.tr) }));
+  oku(k.tr);
+  let havuz = durum.konu.kelimeler.filter(x => x.kk !== k.kk);
+  if (havuz.length < 3) havuz = havuz.concat(durum.kelimeler.filter(x => x.kk !== k.kk && !havuz.includes(x)));
+  const secenekler = karistir([k].concat(karistir(havuz).slice(0, 3)));
+  let cevaplandi = false;
+  secenekler.forEach(s => {
+    const b = el('button', { class: 'secenek', type: 'button', text: s.kk, onclick: () => {
+      if (cevaplandi) return; cevaplandi = true;
+      const dogruMu = s === k;
+      b.classList.add(dogruMu ? 'dogru' : 'yanlis');
+      alan.querySelectorAll('.secenek').forEach(x => { if (x.textContent === k.kk) x.classList.add('dogru'); });
+      sonucIsle(k, dogruMu ? 'DOĞRU' : 'YANLIŞ', s.kk);
+      if (dogruMu) alan.appendChild(donut('dogru', el('b', { text: '✅ Doğru! / Дұрыс!' })));
+      else { alan.appendChild(donut('yanlis', el('b', { text: '❌ Yanlış / Қате' }), el('div', { text: k.tr + ' = ' + k.kk }), k.not ? el('div', { text: '💡 ' + k.not }) : null)); durum.sira.push(k); }
+      ileriButonu(alan);
+    }});
+    alan.appendChild(b);
+  });
+}
+
+// 3) Dinle ve yaz
+function yazGoster(k, alan) {
+  alan.appendChild(el('div', { class: 'kk', style: 'text-align:center', text: 'Dinle ve Türkçe yaz / Тыңдап, түрікше жаз' }));
+  alan.appendChild(el('button', { class: 'ses', type: 'button', text: '🔊', style: 'margin-top:10px', onclick: () => oku(k.tr) }));
+  alan.appendChild(el('div', { class: 'anlam', style: 'margin-top:10px', text: '(' + k.kk + ')' }));
+  oku(k.tr);
+  const girdi = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', style: 'margin-top:14px' });
+  alan.appendChild(girdi);
+  const harfler = el('div', { class: 'harfler' });
+  ['ç', 'ğ', 'ı', 'İ', 'ö', 'ş', 'ü'].forEach(h => harfler.appendChild(el('button', { type: 'button', text: h, onclick: () => {
+    const p = girdi.selectionStart ?? girdi.value.length;
+    girdi.value = girdi.value.slice(0, p) + h + girdi.value.slice(girdi.selectionEnd ?? p);
+    girdi.focus(); girdi.setSelectionRange(p + 1, p + 1);
+  }})));
+  alan.appendChild(harfler);
+  const kontrol = el('button', { class: 'btn btn-ana', type: 'button', text: 'Kontrol et / Тексеру' });
+  const yap = () => {
+    const v = girdi.value.trim(); if (!v) return;
+    girdi.disabled = true; kontrol.remove(); harfler.remove();
+    if (temizle(v) === temizle(k.tr)) {
+      sonucIsle(k, 'DOĞRU', v);
+      alan.appendChild(donut('dogru', el('b', { text: '✅ Doğru! / Дұрыс!' })));
+    } else {
+      sonucIsle(k, 'YANLIŞ', v); durum.sira.push(k);
+      const ipucu = harfsiz(v) === harfsiz(k.tr)
+        ? 'Neredeyse! Türkçe harflere dikkat: ç ğ ı ö ş ü'
+        : 'Kırmızı harflere dikkat et. / Қызыл әріптерге назар аудар.';
+      alan.appendChild(donut('yanlis', el('b', { text: '❌ Doğrusu:' }), el('div', { style: 'margin:6px 0' }, farkGoster(k.tr, v)),
+        el('div', { text: 'Sen yazdın: ' + v }), el('div', { style: 'margin-top:6px', text: ipucu }), k.not ? el('div', { text: '💡 ' + k.not }) : null));
+    }
+    ileriButonu(alan);
+  };
+  kontrol.onclick = yap;
+  girdi.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); yap(); } });
+  alan.appendChild(kontrol);
+  setTimeout(() => girdi.focus(), 50);
+}
+
+// 4) Söyle (konuşma tanıma)
+function konusmaVar() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function soyleGoster(k, alan) {
+  alan.appendChild(el('div', { class: 'kelime', text: k.tr }));
+  alan.appendChild(el('div', { class: 'anlam', text: k.kk }));
+  alan.appendChild(el('button', { class: 'ses', type: 'button', text: '🔊', style: 'margin-top:12px', onclick: () => oku(k.tr) }));
+  const mik = el('button', { class: 'mik', type: 'button', text: '🎤' });
+  const bilgi = el('div', { class: 'kk', style: 'text-align:center;margin-top:8px', text: 'Mikrofona bas ve söyle / Бас та айт' });
+  const sonucKutu = el('div');
+  alan.appendChild(mik); alan.appendChild(bilgi); alan.appendChild(sonucKutu);
+  let deneme = 0, bitti = false;
+  const gec = el('button', { class: 'btn btn-ikincil', type: 'button', text: 'Geç / Өткізу', onclick: () => { if (!bitti) { durum.sira.push(k); if (!deneme) sonucIsle(k, 'YANLIŞ', '(geçti)'); } durum.i++; siradaki(); } });
+  alan.appendChild(gec);
+
+  mik.onclick = () => {
+    if (bitti) return;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const t = new SR(); t.lang = 'tr-TR'; t.maxAlternatives = 3; t.interimResults = false;
+    mik.classList.add('dinliyor'); bilgi.textContent = 'Dinliyorum… / Тыңдап тұрмын…';
+    let sonuc = null;
+    t.onresult = (e) => { sonuc = Array.from(e.results[0]).map(a => a.transcript); };
+    t.onerror = (e) => { bilgi.textContent = e.error === 'not-allowed' ? 'Mikrofon izni verilmedi.' : 'Duyamadım, tekrar dene. / Естімедім.'; };
+    t.onend = () => {
+      mik.classList.remove('dinliyor');
+      if (!sonuc) return;
+      deneme++;
+      const hedef = temizle(k.tr);
+      let enIyi = 0, duyulan = sonuc[0];
+      sonuc.forEach(s => { const b = temizle(s) === hedef || temizle(s).includes(hedef) ? 1 : benzerlik(temizle(s), hedef); if (b > enIyi) { enIyi = b; duyulan = s; } });
+      sonucKutu.textContent = '';
+      if (enIyi === 1) {
+        bitti = true; sonucIsle(k, 'DOĞRU', duyulan);
+        sonucKutu.appendChild(donut('dogru', el('b', { text: '✅ Harika! Anlaşılır söyledin.' }), el('div', { text: 'Duyulan: ' + duyulan })));
+        bilgi.textContent = ''; gec.remove(); ileriButonu(alan);
+      } else if (enIyi >= 0.75) {
+        sonucIsle(k, 'YAKIN', duyulan);
+        sonucKutu.appendChild(donut('yakin', el('b', { text: '🙂 Çok yakın! Bir daha dene.' }), el('div', { text: 'Duyulan: ' + duyulan }), el('div', { text: '🔊 düğmesiyle dinle, sonra tekrar söyle.' })));
+        bilgi.textContent = 'Deneme ' + deneme;
+      } else {
+        sonucIsle(k, 'YANLIŞ', duyulan);
+        sonucKutu.appendChild(donut('yanlis', el('b', { text: '❌ Anlaşılmadı. Dinle ve tekrar dene.' }), el('div', { text: 'Duyulan: ' + duyulan }), k.not ? el('div', { text: '💡 ' + k.not }) : null));
+        bilgi.textContent = 'Deneme ' + deneme;
+      }
+      if (!bitti && deneme >= 3) { bitti = true; durum.sira.push(k); gec.textContent = 'Devam / Келесі →'; }
+    };
+    try { t.start(); } catch (e) { mik.classList.remove('dinliyor'); }
+  };
+}
+
+// ---------- Bitiş ----------
+function bitir() {
+  gonder();
+  const toplam = durum.sonuclar.length, dogru = durum.sonuclar.filter(s => s.sonuc === 'DOĞRU').length;
+  const alan = $('sonucAlani'); alan.textContent = '';
+  alan.appendChild(el('div', { style: 'font-size:22px;font-weight:700', text: toplam ? '🎉 Bitti! / Бітті!' : 'Alıştırma bitti' }));
+  if (toplam) alan.appendChild(el('div', { style: 'font-size:18px;margin-top:6px', text: 'Doğru: ' + dogru + ' / ' + toplam + ' (%' + Math.round(100 * dogru / toplam) + ')' }));
+  if (durum.yanlislar.length) {
+    alan.appendChild(el('div', { style: 'margin-top:12px;font-weight:600', text: 'Tekrar etmen gerekenler / Қайталау керек:' }));
+    const ul = el('ul', { class: 'liste' });
+    durum.yanlislar.forEach(k => ul.appendChild(el('li', { text: k.tr + ' — ' + k.kk })));
+    alan.appendChild(ul);
+  }
+  $('tekrarBtn').classList.toggle('gizli', !durum.yanlislar.length);
+  ekran('ekranSonuc');
+}
+$('bitirBtn').onclick = bitir;
+$('tekrarBtn').onclick = () => baslat(durum.alistirma, durum.yanlislar.slice());
+$('sonucGeri').onclick = () => konuSec(durum.konu);
+
+ogrencileriYukle();
+</script>
+</body>
+</html>
