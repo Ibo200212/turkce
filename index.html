@@ -440,17 +440,39 @@ function soyleGoster(k, alan) {
   const gec = el('button', { class: 'btn btn-ikincil', type: 'button', text: 'Geç / Өткізу', onclick: () => { if (!bitti) { durum.sira.push(k); if (!deneme) sonucIsle(k, 'YANLIŞ', '(geçti)'); } durum.i++; siradaki(); } });
   alan.appendChild(gec);
 
+  let aktif = null;
   mik.onclick = () => {
     if (bitti) return;
+    if (aktif) { try { aktif.stop(); } catch (e) {} return; }
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const t = new SR(); t.lang = 'tr-TR'; t.maxAlternatives = 3; t.interimResults = false;
-    mik.classList.add('dinliyor'); bilgi.textContent = 'Dinliyorum… / Тыңдап тұрмын…';
-    let sonuc = null;
-    t.onresult = (e) => { sonuc = Array.from(e.results[0]).map(a => a.transcript); };
-    t.onerror = (e) => { bilgi.textContent = e.error === 'not-allowed' ? 'Mikrofon izni verilmedi.' : 'Duyamadım, tekrar dene. / Естімедім.'; };
+    const t = new SR(); aktif = t;
+    t.lang = 'tr-TR'; t.maxAlternatives = 3; t.interimResults = true; t.continuous = false;
+    mik.classList.add('dinliyor'); bilgi.textContent = 'Hazırlanıyor… / Дайындалуда…';
+    let sonuc = null, hata = null, ara = '';
+    const zaman = setTimeout(() => { try { t.stop(); } catch (e) {} }, 8000);
+    t.onstart = () => { bilgi.textContent = '🔴 Şimdi söyle! / Қазір айт!'; };
+    t.onspeechstart = () => { bilgi.textContent = '👂 Duyuyorum… / Естіп тұрмын…'; };
+    t.onresult = (e) => {
+      const r = e.results[e.results.length - 1];
+      if (r.isFinal) sonuc = Array.from(r).map(a => a.transcript);
+      else { ara = r[0].transcript; bilgi.textContent = '👂 ' + ara; }
+    };
+    t.onerror = (e) => { hata = e.error; };
     t.onend = () => {
+      clearTimeout(zaman); aktif = null;
       mik.classList.remove('dinliyor');
-      if (!sonuc) return;
+      if (!sonuc && ara) sonuc = [ara];
+      if (!sonuc) {
+        const m = {
+          'not-allowed': 'Mikrofon izni verilmedi. Adres çubuğundaki 🔒 simgesinden izin ver.',
+          'service-not-allowed': 'Mikrofon izni verilmedi. Adres çubuğundaki 🔒 simgesinden izin ver.',
+          'audio-capture': 'Mikrofon bulunamadı. Mikrofon takılı mı? / Микрофон табылмады.',
+          'network': 'İnternet sorunu. Google Chrome ile dene. / Интернет қатесі.',
+          'language-not-supported': 'Bu tarayıcı Türkçe tanımıyor. Google Chrome kullan.'
+        };
+        bilgi.textContent = (m[hata] || 'Ses gelmedi. 🎤 bas, sonra yüksek sesle söyle. / Дыбыс келмеді, қайта бас.');
+        return;
+      }
       deneme++;
       const hedef = temizle(k.tr);
       let enIyi = 0, duyulan = sonuc[0];
@@ -471,7 +493,7 @@ function soyleGoster(k, alan) {
       }
       if (!bitti && deneme >= 3) { bitti = true; durum.sira.push(k); gec.textContent = 'Devam / Келесі →'; }
     };
-    try { t.start(); } catch (e) { mik.classList.remove('dinliyor'); }
+    try { t.start(); } catch (e) { clearTimeout(zaman); aktif = null; mik.classList.remove('dinliyor'); bilgi.textContent = 'Tekrar 🎤 bas. / Қайта бас.'; }
   };
 }
 
