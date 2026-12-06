@@ -320,6 +320,7 @@ function baslat(tur, kelimeler) {
   siradaki();
 }
 function siradaki() {
+  if (window.__tanima) { window.__tanima._oturum++; if (window.__tanima._calisiyor) { try { window.__tanima.abort(); } catch (e) {} } }
   if (durum.i >= durum.sira.length) return bitir();
   $('sayac').textContent = (durum.i + 1) + ' / ' + durum.sira.length;
   const k = durum.sira[durum.i];
@@ -428,6 +429,15 @@ function yazGoster(k, alan) {
 
 // 4) Söyle (konuşma tanıma)
 function konusmaVar() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+// Tek bir tanıyıcı: iPhone her seferinde yenisini oluşturunca ikinciden sonra ses vermiyor
+function tanima() {
+  if (window.__tanima) return window.__tanima;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const R = new SR();
+  R.lang = 'tr-TR'; R.maxAlternatives = 3; R.interimResults = true; R.continuous = false;
+  R._calisiyor = false; R._oturum = 0;
+  return (window.__tanima = R);
+}
 function soyleGoster(k, alan) {
   alan.appendChild(el('div', { class: 'kelime', text: k.tr }));
   alan.appendChild(el('div', { class: 'anlam', text: k.kk }));
@@ -440,44 +450,42 @@ function soyleGoster(k, alan) {
   const gec = el('button', { class: 'btn btn-ikincil', type: 'button', text: 'Geç / Өткізу', onclick: () => { if (!bitti) { durum.sira.push(k); if (!deneme) sonucIsle(k, 'YANLIŞ', '(geçti)'); } durum.i++; siradaki(); } });
   alan.appendChild(gec);
 
-  let aktif = null;
   mik.onclick = () => {
     if (bitti) return;
-    if (aktif) { aktif.kapat('Durduruldu. Tekrar 🎤 bas. / Қайта бас.'); return; }
-    if (window.__sr) { try { window.__sr.abort(); } catch (e) {} window.__sr = null; }
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const t = new SR(); window.__sr = t;
-    t.lang = 'tr-TR'; t.maxAlternatives = 3; t.interimResults = true; t.continuous = false;
+    const R = tanima();
+    if (R._calisiyor) { try { R.stop(); } catch (e) {} return; }
+    const oturum = ++R._oturum;
+    const benim = () => R._oturum === oturum;
     mik.classList.add('dinliyor'); bilgi.textContent = 'Hazırlanıyor… / Дайындалуда…';
     let sonuc = null, hata = null, ara = '', basladi = false, kapandi = false;
-    const zaman = setTimeout(() => { try { t.stop(); } catch (e) {} setTimeout(() => sonlan(), 1500); }, 8000);
-    const bekci = setTimeout(() => { if (!basladi) { try { t.abort(); } catch (e) {} sonlan('Mikrofon açılmadı. Tekrar 🎤 bas. / Қайта бас.'); } }, 4000);
-    aktif = { kapat: (msg) => { try { t.abort(); } catch (e) {} sonlan(msg); } };
-    t.onstart = () => { basladi = true; bilgi.textContent = '🔴 Şimdi söyle! / Қазір айт!'; };
-    t.onspeechstart = () => { bilgi.textContent = '👂 Duyuyorum… / Естіп тұрмын…'; };
-    t.onresult = (e) => {
+    const zaman = setTimeout(() => { if (benim()) { try { R.stop(); } catch (e) {} setTimeout(() => sonlan(), 1500); } }, 8000);
+    const bekci = setTimeout(() => { if (!basladi && benim()) { try { R.abort(); } catch (e) {} sonlan('Mikrofon açılmadı. Tekrar 🎤 bas. / Қайта бас.'); } }, 4000);
+    R.onstart = () => { R._calisiyor = true; if (!benim()) return; basladi = true; bilgi.textContent = '🔴 Şimdi söyle! / Қазір айт!'; };
+    R.onspeechstart = () => { if (benim()) bilgi.textContent = '👂 Duyuyorum… / Естіп тұрмын…'; };
+    R.onresult = (e) => {
+      if (!benim()) return;
       const r = e.results[e.results.length - 1];
       if (r.isFinal) sonuc = Array.from(r).map(a => a.transcript);
       else { ara = r[0].transcript; bilgi.textContent = '👂 ' + ara; }
     };
-    t.onerror = (e) => { hata = e.error; };
-    t.onend = () => sonlan();
-    try { t.start(); } catch (e) { sonlan('Tekrar 🎤 bas. / Қайта бас.'); }
+    R.onerror = (e) => { if (benim()) hata = e.error; };
+    R.onend = () => { R._calisiyor = false; if (benim()) sonlan(); };
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); R.start(); }
+    catch (e) { sonlan('Tekrar 🎤 bas. / Қайта бас.'); }
 
     function sonlan(zorMesaj) {
       if (kapandi) return; kapandi = true;
-      clearTimeout(zaman); clearTimeout(bekci); aktif = null;
-      if (window.__sr === t) window.__sr = null;
-      t.onstart = t.onspeechstart = t.onresult = t.onerror = t.onend = null;
+      clearTimeout(zaman); clearTimeout(bekci);
+      if (benim()) R._oturum++;
       mik.classList.remove('dinliyor');
       if (!sonuc && ara) sonuc = [ara];
       if (!sonuc) {
         const m = {
-          'not-allowed': 'Mikrofon izni verilmedi. Adres çubuğundaki 🔒 simgesinden izin ver.',
-          'service-not-allowed': 'Mikrofon izni verilmedi. Adres çubuğundaki 🔒 simgesinden izin ver.',
-          'audio-capture': 'Mikrofon bulunamadı. Mikrofon takılı mı? / Микрофон табылмады.',
-          'network': 'İnternet sorunu. Google Chrome ile dene. / Интернет қатесі.',
-          'language-not-supported': 'Bu tarayıcı Türkçe tanımıyor. Google Chrome kullan.'
+          'not-allowed': 'Mikrofon izni verilmedi. Tarayıcı ayarlarından mikrofona izin ver.',
+          'service-not-allowed': 'Mikrofon izni verilmedi. Tarayıcı ayarlarından mikrofona izin ver.',
+          'audio-capture': 'Mikrofon bulunamadı. / Микрофон табылмады.',
+          'network': 'İnternet sorunu. Tekrar dene. / Интернет қатесі.',
+          'language-not-supported': 'Bu tarayıcı Türkçe tanımıyor. Chrome veya Safari kullan.'
         };
         bilgi.textContent = zorMesaj || m[hata] || 'Ses gelmedi. 🎤 bas, sonra yüksek sesle söyle. / Дыбыс келмеді, қайта бас.';
         return;
