@@ -355,14 +355,15 @@ function kartGoster(k, alan) {
   oku(k.tr);
   const gizliAnlam = anlamBlok(k); gizliAnlam.classList.add('gizli');
   alan.appendChild(gizliAnlam);
-  const goster = el('button', { class: 'btn btn-ikincil', type: 'button', text: 'Anlamını gör / Мағынасы', onclick: () => {
-    gizliAnlam.classList.remove('gizli'); goster.remove();
-    const izg = el('div', { class: 'izgara', style: 'margin-top:14px' },
-      el('button', { class: 'btn btn-ikincil', type: 'button', text: '🔁 Tekrar et', onclick: () => { sonucIsle(k, 'YANLIŞ'); durum.sira.push(k); durum.i++; siradaki(); } }),
-      el('button', { class: 'btn btn-ana', type: 'button', text: '👍 Biliyorum', onclick: () => { sonucIsle(k, 'DOĞRU'); durum.i++; siradaki(); } }));
-    alan.appendChild(izg);
+  const biliyorum = el('button', { class: 'btn btn-ana', type: 'button', style: 'margin-top:14px', text: '👍 Biliyorum / Білемін', onclick: () => { sonucIsle(k, 'DOĞRU'); durum.i++; siradaki(); } });
+  const goster = el('button', { class: 'btn btn-ana', type: 'button', text: 'Anlamını gör / Мағынасы', onclick: () => {
+    gizliAnlam.classList.remove('gizli'); goster.replaceWith(biliyorum);
   }});
   alan.appendChild(goster);
+  const onceki = el('button', { class: 'btn btn-ikincil', type: 'button', text: '← Önceki / Алдыңғы', onclick: () => { if (durum.i > 0) { durum.i--; siradaki(); } } });
+  if (durum.i === 0) { onceki.disabled = true; onceki.style.opacity = '0.4'; }
+  const sonraki = el('button', { class: 'btn btn-ikincil', type: 'button', text: 'Sonraki → / Келесі', onclick: () => { durum.i++; siradaki(); } });
+  alan.appendChild(el('div', { class: 'izgara', style: 'margin-top:14px' }, onceki, sonraki));
 }
 
 // 2) Anlamını seç
