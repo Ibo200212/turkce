@@ -510,7 +510,8 @@ function soyleGoster(k, alan) {
       deneme++;
       const hedef = temizle(k.tr);
       let enIyi = 0, duyulan = sonuc[0];
-      sonuc.forEach(s => { const b = temizle(s) === hedef || temizle(s).includes(hedef) ? 1 : benzerlik(temizle(s), hedef); if (b > enIyi) { enIyi = b; duyulan = s; } });
+      sonuc.forEach(s => { const t = temizle(s); const b = t === hedef ? 1 : t.includes(hedef) ? 0.9 : benzerlik(t, hedef); if (b > enIyi) { enIyi = b; duyulan = s; } });
+      const fazla = enIyi < 1 && temizle(duyulan).includes(hedef);
       sonucKutu.textContent = '';
       if (enIyi === 1) {
         bitti = true; sonucIsle(k, 'DOĞRU', duyulan);
@@ -518,7 +519,7 @@ function soyleGoster(k, alan) {
         bilgi.textContent = ''; gec.remove(); ileriButonu(alan);
       } else if (enIyi >= 0.75) {
         sonucIsle(k, 'YAKIN', duyulan);
-        sonucKutu.appendChild(donut('yakin', el('b', { text: '🙂 Çok yakın! Bir daha dene.' }), el('div', { text: 'Duyulan: ' + duyulan }), el('div', { text: '🔊 düğmesiyle dinle, sonra tekrar söyle.' })));
+        sonucKutu.appendChild(donut('yakin', el('b', { text: '🙂 Çok yakın! Bir daha dene.' }), el('div', { text: 'Duyulan: ' + duyulan }), el('div', { text: fazla ? '☝️ Sadece «' + k.tr + '» de, fazlasını söyleme. / Тек осыны айт.' : '🔊 düğmesiyle dinle, sonra tekrar söyle.' })));
         bilgi.textContent = 'Deneme ' + deneme;
       } else {
         sonucIsle(k, 'YANLIŞ', duyulan);
