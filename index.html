@@ -134,14 +134,15 @@ const depo = {
 };
 
 // ---------- Sunucu ----------
-async function apiGet(params) {
-  const r = await fetch(API_URL + '?' + new URLSearchParams(params));
-  return r.json();
+async function zamanli(url, secenek, ms) {
+  const ab = new AbortController(); const t = setTimeout(() => ab.abort(), ms || 20000);
+  try { const r = await fetch(url, Object.assign({ signal: ab.signal }, secenek || {})); return await r.json(); }
+  finally { clearTimeout(t); }
 }
-async function apiPost(veri) {
-  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(veri) });
-  return r.json();
-}
+async function apiGet(params) { return zamanli(API_URL + '?' + new URLSearchParams(params)); }
+async function apiPost(veri) { return zamanli(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(veri) }); }
+const bekle = (ms) => new Promise(r => setTimeout(r, ms));
+async function israrla(is, kez) { let son; for (let i = 0; i < (kez || 3); i++) { try { return await is(); } catch (e) { son = e; await bekle(1500 * (i + 1) + Math.random() * 2000); } } throw son; }
 function durumGoster(metin, sure) {
   const d = $('durum'); d.textContent = metin; d.classList.remove('gizli');
   clearTimeout(durumGoster.t); durumGoster.t = setTimeout(() => d.classList.add('gizli'), sure || 2000);
@@ -152,8 +153,8 @@ function kaydet(kayit) {
   kayit.zaman = new Date().toISOString();
   kuyruk.push(kayit);
   depo.koy('kuyruk_' + durum.ad, kuyruk);
-  clearTimeout(kaydet.t);
-  kaydet.t = setTimeout(gonder, 1500);
+  if (kuyruk.length >= 15) gonder();
+  else if (!kaydet.t) kaydet.t = setTimeout(() => { kaydet.t = null; gonder(); }, 20000 + Math.random() * 10000);
 }
 let gonderiliyor = false;
 async function gonder() {
@@ -168,7 +169,7 @@ async function gonder() {
     }
   } catch (e) { /* sonra tekrar denenecek */ }
   gonderiliyor = false;
-  if (kuyruk.length) setTimeout(gonder, 10000);
+  if (kuyruk.length && !kaydet.t) kaydet.t = setTimeout(() => { kaydet.t = null; gonder(); }, 20000 + Math.random() * 25000);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') gonder(); });
 
@@ -239,7 +240,9 @@ function el(etiket, ozellik, ...cocuklar) {
 async function ogrencileriYukle() {
   if (API_URL.startsWith('BURAYA')) { $('girisHata').textContent = 'Kurulum eksik: API_URL ayarlanmamış.'; return; }
   try {
-    const c = await apiGet({ islem: 'ogrenciler' });
+    let c;
+    try { c = await israrla(() => apiGet({ islem: 'ogrenciler' })); depo.koy('ogrenciListesi', c.ogrenciler || []); }
+    catch (e) { const l = depo.al('ogrenciListesi', null); if (!l) throw e; c = { ogrenciler: l }; }
     const s = $('adSec'); s.textContent = '';
     s.appendChild(el('option', { value: '', text: '— seçin / таңдаңыз —' }));
     (c.ogrenciler || []).forEach(ad => s.appendChild(el('option', { value: ad, text: ad })));
@@ -252,15 +255,24 @@ async function girisYap(sessiz) {
   if (!ad || !pin) { $('girisHata').textContent = 'Ad ve PIN gerekli.'; return; }
   $('girisBtn').disabled = true; $('girisHata').textContent = '';
   try {
-    const c = await apiPost({ islem: 'giris', ad, pin });
+    $('girisHata').textContent = 'Bağlanıyor… / Қосылуда…';
+    let c;
+    try { c = await israrla(() => apiPost({ islem: 'giris', ad, pin })); }
+    catch (e) {
+      const k = depo.al('giris', null), kel = depo.al('kelimeler', null);
+      if (k && k.ad === ad && k.pin === pin && kel) { c = { ok: true, kelimeler: kel }; durumGoster('Sunucu yoğun: kayıtlı kelimelerle devam ediliyor', 4000); }
+      else throw e;
+    }
+    $('girisHata').textContent = '';
     if (!c.ok) { $('girisHata').textContent = c.hata === 'Ad veya PIN yanlış' ? 'Ad veya PIN yanlış. / Аты не PIN қате.' : 'Sunucu hatası: ' + (c.hata || 'bilinmiyor'); depo.sil('giris'); return; }
     durum.ad = ad; durum.pin = pin; durum.kelimeler = c.kelimeler || [];
+    depo.koy('kelimeler', durum.kelimeler);
     depo.koy('giris', { ad, pin });
     kuyruk = depo.al('kuyruk_' + ad, []);
     gonder();
     konulariGoster();
   } catch (e) {
-    if (!sessiz) $('girisHata').textContent = 'Bağlantı hatası. Tekrar deneyin.';
+    if (!sessiz) $('girisHata').textContent = 'Sunucu şu an yoğun. Biraz sonra tekrar deneyin. / Сервер бос емес, кейінірек қайталаңыз.';
   } finally { $('girisBtn').disabled = false; }
 }
 $('girisBtn').onclick = () => girisYap(false);
