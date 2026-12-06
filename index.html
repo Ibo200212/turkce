@@ -443,14 +443,17 @@ function soyleGoster(k, alan) {
   let aktif = null;
   mik.onclick = () => {
     if (bitti) return;
-    if (aktif) { try { aktif.stop(); } catch (e) {} return; }
+    if (aktif) { aktif.kapat('Durduruldu. Tekrar 🎤 bas. / Қайта бас.'); return; }
+    if (window.__sr) { try { window.__sr.abort(); } catch (e) {} window.__sr = null; }
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const t = new SR(); aktif = t;
+    const t = new SR(); window.__sr = t;
     t.lang = 'tr-TR'; t.maxAlternatives = 3; t.interimResults = true; t.continuous = false;
     mik.classList.add('dinliyor'); bilgi.textContent = 'Hazırlanıyor… / Дайындалуда…';
-    let sonuc = null, hata = null, ara = '';
-    const zaman = setTimeout(() => { try { t.stop(); } catch (e) {} }, 8000);
-    t.onstart = () => { bilgi.textContent = '🔴 Şimdi söyle! / Қазір айт!'; };
+    let sonuc = null, hata = null, ara = '', basladi = false, kapandi = false;
+    const zaman = setTimeout(() => { try { t.stop(); } catch (e) {} setTimeout(() => sonlan(), 1500); }, 8000);
+    const bekci = setTimeout(() => { if (!basladi) { try { t.abort(); } catch (e) {} sonlan('Mikrofon açılmadı. Tekrar 🎤 bas. / Қайта бас.'); } }, 4000);
+    aktif = { kapat: (msg) => { try { t.abort(); } catch (e) {} sonlan(msg); } };
+    t.onstart = () => { basladi = true; bilgi.textContent = '🔴 Şimdi söyle! / Қазір айт!'; };
     t.onspeechstart = () => { bilgi.textContent = '👂 Duyuyorum… / Естіп тұрмын…'; };
     t.onresult = (e) => {
       const r = e.results[e.results.length - 1];
@@ -458,8 +461,14 @@ function soyleGoster(k, alan) {
       else { ara = r[0].transcript; bilgi.textContent = '👂 ' + ara; }
     };
     t.onerror = (e) => { hata = e.error; };
-    t.onend = () => {
-      clearTimeout(zaman); aktif = null;
+    t.onend = () => sonlan();
+    try { t.start(); } catch (e) { sonlan('Tekrar 🎤 bas. / Қайта бас.'); }
+
+    function sonlan(zorMesaj) {
+      if (kapandi) return; kapandi = true;
+      clearTimeout(zaman); clearTimeout(bekci); aktif = null;
+      if (window.__sr === t) window.__sr = null;
+      t.onstart = t.onspeechstart = t.onresult = t.onerror = t.onend = null;
       mik.classList.remove('dinliyor');
       if (!sonuc && ara) sonuc = [ara];
       if (!sonuc) {
@@ -470,7 +479,7 @@ function soyleGoster(k, alan) {
           'network': 'İnternet sorunu. Google Chrome ile dene. / Интернет қатесі.',
           'language-not-supported': 'Bu tarayıcı Türkçe tanımıyor. Google Chrome kullan.'
         };
-        bilgi.textContent = (m[hata] || 'Ses gelmedi. 🎤 bas, sonra yüksek sesle söyle. / Дыбыс келмеді, қайта бас.');
+        bilgi.textContent = zorMesaj || m[hata] || 'Ses gelmedi. 🎤 bas, sonra yüksek sesle söyle. / Дыбыс келмеді, қайта бас.';
         return;
       }
       deneme++;
@@ -492,8 +501,7 @@ function soyleGoster(k, alan) {
         bilgi.textContent = 'Deneme ' + deneme;
       }
       if (!bitti && deneme >= 3) { bitti = true; durum.sira.push(k); gec.textContent = 'Devam / Келесі →'; }
-    };
-    try { t.start(); } catch (e) { clearTimeout(zaman); aktif = null; mik.classList.remove('dinliyor'); bilgi.textContent = 'Tekrar 🎤 bas. / Қайта бас.'; }
+    }
   };
 }
 
