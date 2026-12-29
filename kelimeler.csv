@@ -1,0 +1,281 @@
+1,1. Ders: Selamlaşma,Merhaba,Сәлеметсіз бе,,,EVET
+1,1. Ders: Selamlaşma,Selam,Сәлем,,samimi,EVET
+1,1. Ders: Selamlaşma,Günaydın,Қайырлы таң,,,EVET
+1,1. Ders: Selamlaşma,İyi günler,Қайырлы күн,,,EVET
+1,1. Ders: Selamlaşma,İyi akşamlar,Қайырлы кеш,,,EVET
+1,1. Ders: Selamlaşma,İyi geceler,Қайырлы түн,,,EVET
+1,1. Ders: Selamlaşma,Hoş geldiniz,Қош келдіңіз,,,EVET
+1,1. Ders: Selamlaşma,Hoş bulduk,Қош көрдік,,Hoş geldiniz'e cevap,EVET
+1,1. Ders: Selamlaşma,Nasılsın?,Қалың қалай?,,arkadaşa,EVET
+1,1. Ders: Selamlaşma,Nasılsınız?,Қалыңыз қалай?,,saygılı,EVET
+1,1. Ders: Selamlaşma,İyiyim,Жақсымын,,,EVET
+1,1. Ders: Vedalaşma,Görüşürüz,Көріскенше,,,EVET
+1,1. Ders: Vedalaşma,Hoşça kal,Сау бол,,"giden söyler, arkadaşa",EVET
+1,1. Ders: Vedalaşma,Hoşça kalın,Сау болыңыз,,"giden söyler, saygılı",EVET
+1,1. Ders: Vedalaşma,Güle güle,Жолың болсын,,kalan söyler,EVET
+1,1. Ders: Tanışma,ad,ат,,,EVET
+1,1. Ders: Tanışma,isim,есім,,,EVET
+1,1. Ders: Tanışma,ülke,ел,,,EVET
+1,1. Ders: Tanışma,memleket,туған жер,,,EVET
+1,1. Ders: Tanışma,Adınız ne?,Атыңыз кім?,,,EVET
+1,1. Ders: Tanışma,Benim adım Ali,Менің атым Әли,,,EVET
+1,1. Ders: Tanışma,Nerelisiniz?,Қай жерденсіз?,,,EVET
+1,1. Ders: Tanışma,Moğolistanlıyım,Моңғолиялықпын,,,EVET
+1,1. Ders: Tanışma,Kazakistanlıyım,Қазақстандықпын,,,EVET
+1,1. Ders: Tanışma,Memnun oldum,Танысқаныма қуаныштымын,,,EVET
+1,1. Ders: Nezaket kelimeleri,Lütfen,Өтінемін,,,EVET
+1,1. Ders: Nezaket kelimeleri,Teşekkür ederim,Рахмет (сыпайы),,,EVET
+1,1. Ders: Nezaket kelimeleri,Teşekkürler,Рахмет (қысқа түрі),,,EVET
+1,1. Ders: Nezaket kelimeleri,Sağ ol,Рахмет (досқа),,Сау бол değil!,EVET
+1,1. Ders: Nezaket kelimeleri,Sağ olun,Рахмет (сізге),,,EVET
+1,1. Ders: Nezaket kelimeleri,Rica ederim,Оқасы жоқ,,teşekküre cevap,EVET
+1,1. Ders: Nezaket kelimeleri,Affedersiniz,Кешіріңіз,,,EVET
+1,1. Ders: Nezaket kelimeleri,Pardon,Ғафу етіңіз,,,EVET
+1,1. Ders: Nezaket kelimeleri,Kolay gelsin,Іске сәт,,çalışan kişiye,EVET
+1,1. Ders: Nezaket kelimeleri,Buyurun,Мархабат,,,EVET
+1,1. Ders: Anlamadığında,Anlamadım,Түсінбедім,,,EVET
+1,1. Ders: Anlamadığında,Yavaş söyler misiniz?,Жай айтасыз ба?,,,EVET
+1,1. Ders: Anlamadığında,Tekrar eder misiniz?,Қайталайсыз ба?,,,EVET
+1,1. Ders: Kişiler,ben,мен,,,EVET
+1,1. Ders: Kişiler,sen,сен,,,EVET
+1,1. Ders: Kişiler,o,ол,,,EVET
+1,1. Ders: Kişiler,biz,біз,,,EVET
+1,1. Ders: Kişiler,siz,сіз,,,EVET
+1,1. Ders: Kişiler,onlar,олар,,,EVET
+1,1. Ders: Meslekler,garson,даяшы,,,EVET
+1,1. Ders: Meslekler,aşçı,аспаз,,,EVET
+1,1. Ders: Meslekler,temizlik görevlisi,тазалаушы,,,EVET
+1,1. Ders: Meslekler,öğrenci,оқушы,,,EVET
+1,1. Ders: Meslekler,öğretmen,мұғалім,,,EVET
+1,1. Ders: Meslekler,şoför,жүргізуші,,,EVET
+1,1. Ders: Meslekler,müdür,басшы,,,EVET
+1,1. Ders: Meslekler,müşteri,клиент,,,EVET
+1,1. Ders: Hal ve duygu,iyi,жақсы,,zıttı: kötü,EVET
+1,1. Ders: Hal ve duygu,kötü,жаман,,zıttı: iyi,EVET
+1,1. Ders: Hal ve duygu,mutlu,бақытты,,zıttı: üzgün,EVET
+1,1. Ders: Hal ve duygu,üzgün,көңілсіз,,zıttı: mutlu,EVET
+1,1. Ders: Hal ve duygu,yorgun,шаршаған,,zıttı: dinç,EVET
+1,1. Ders: Hal ve duygu,dinç,сергек,,zıttı: yorgun,EVET
+1,1. Ders: Hal ve duygu,enerjik,жігерлі,,,EVET
+1,1. Ders: Hal ve duygu,hasta,ауру,,zıttı: sağlıklı,EVET
+1,1. Ders: Hal ve duygu,sağlıklı,дені сау,,zıttı: hasta,EVET
+1,1. Ders: Açlık ve durum,aç,аш,,zıttı: tok,EVET
+1,1. Ders: Açlık ve durum,tok,тоқ,,zıttı: aç,EVET
+1,1. Ders: Açlık ve durum,susuz,шөлдеген,,,EVET
+1,1. Ders: Açlık ve durum,meşgul,бос емес,,zıttı: müsait,EVET
+1,1. Ders: Açlık ve durum,müsait,бос (уақыты бар),,zıttı: meşgul,EVET
+1,1. Ders: Günün zamanları,sabah,таң,,,EVET
+1,1. Ders: Günün zamanları,öğle,түс,,,EVET
+1,1. Ders: Günün zamanları,akşam,кеш,,,EVET
+1,1. Ders: Günün zamanları,gece,түн,,,EVET
+1,1. Ders: Günün zamanları,dün,кеше,,,EVET
+1,1. Ders: Günün zamanları,bugün,бүгін,,,EVET
+1,1. Ders: Günün zamanları,yarın,ертең,,,EVET
+1,1. Ders: Günün zamanları,şimdi,қазір,,,EVET
+1,1. Ders: Aile,aile,отбасы,,,EVET
+1,1. Ders: Aile,anne,ана,,,EVET
+1,1. Ders: Aile,baba,әке,,,EVET
+1,1. Ders: Aile,abla,әпке,,,EVET
+1,1. Ders: Aile,abi,аға,,,EVET
+1,1. Ders: Aile,kardeş,бауыр,,yaşı küçük olan,EVET
+1,1. Ders: Aile,kız kardeş,"қарындас, сіңлі",,,EVET
+1,1. Ders: Aile,erkek kardeş,іні,,,EVET
+1,1. Ders: Aile,eş,жұбай,,,EVET
+1,1. Ders: Aile,çocuk,бала,,,EVET
+1,1. Ders: Aile,oğul,ұл,,,EVET
+1,1. Ders: Aile,kız,қыз,,,EVET
+1,1. Ders: Aile,dede,ата,,,EVET
+1,1. Ders: Aile,nine,әже,,,EVET
+1,1. Ders: Aile,amca,"әкенің ағасы, інісі",,,EVET
+1,1. Ders: Aile,hala,"әкенің әпкесі, қарындасы",,,EVET
+1,1. Ders: Aile,dayı,нағашы аға,,,EVET
+1,1. Ders: Aile,teyze,нағашы әпке,,,EVET
+1,2. Ders: Sayılar 0-10,sıfır,нөл,,0,
+1,2. Ders: Sayılar 0-10,bir,бір,,1,
+1,2. Ders: Sayılar 0-10,iki,екі,,2,
+1,2. Ders: Sayılar 0-10,üç,үш,,3,
+1,2. Ders: Sayılar 0-10,dört,төрт,,4,
+1,2. Ders: Sayılar 0-10,beş,бес,,5,
+1,2. Ders: Sayılar 0-10,altı,алты,,6,
+1,2. Ders: Sayılar 0-10,yedi,жеті,,7,
+1,2. Ders: Sayılar 0-10,sekiz,сегіз,,8,
+1,2. Ders: Sayılar 0-10,dokuz,тоғыз,,9,
+1,2. Ders: Sayılar 0-10,on,он,,10,
+1,2. Ders: Büyük sayılar,on beş,он бес,,15,
+1,2. Ders: Büyük sayılar,yirmi,жиырма,,20,
+1,2. Ders: Büyük sayılar,otuz,отыз,,30,
+1,2. Ders: Büyük sayılar,kırk,қырық,,40,
+1,2. Ders: Büyük sayılar,kırk beş,қырық бес,,45,
+1,2. Ders: Büyük sayılar,elli,елу,,50,
+1,2. Ders: Büyük sayılar,altmış,алпыс,,60,
+1,2. Ders: Büyük sayılar,yetmiş,жетпіс,,70,
+1,2. Ders: Büyük sayılar,seksen,сексен,,80,
+1,2. Ders: Büyük sayılar,doksan,тоқсан,,90,
+1,2. Ders: Büyük sayılar,yüz,жүз,,100,
+1,2. Ders: Büyük sayılar,yüz elli,жүз елу,,150,
+1,2. Ders: Büyük sayılar,iki yüz,екі жүз,,200,
+1,2. Ders: Büyük sayılar,beş yüz,бес жүз,,500,
+1,2. Ders: Büyük sayılar,bin,мың,,1000,
+1,2. Ders: Temel cevaplar,var,бар,,zıttı: yok,
+1,2. Ders: Temel cevaplar,yok,жоқ (бар емес),,zıttı: var,
+1,2. Ders: Temel cevaplar,evet,иә,,zıttı: hayır,
+1,2. Ders: Temel cevaplar,hayır,жоқ (иә емес),,zıttı: evet,
+1,2. Ders: Temel cevaplar,Su var mı?,Су бар ма?,,,
+1,2. Ders: Temel cevaplar,Bir çay istiyorum,Бір шай қалаймын,,,
+1,2. Ders: Temel cevaplar,tabii,әрине,,,
+1,2. Ders: Temel cevaplar,maalesef,өкінішке қарай,,,
+1,2. Ders: İçecekler,su,су,,,
+1,2. Ders: İçecekler,çay,шай,,,
+1,2. Ders: İçecekler,kahve,кофе,,,
+1,2. Ders: İçecekler,süt,сүт,,,
+1,2. Ders: İçecekler,ayran,айран,,,
+1,2. Ders: İçecekler,meyve suyu,шырын,,,
+1,2. Ders: Yiyecekler,yemek,тамақ,,,
+1,2. Ders: Yiyecekler,ekmek,нан,,,
+1,2. Ders: Yiyecekler,şeker,қант,,,
+1,2. Ders: Yiyecekler,tuz,тұз,,,
+1,2. Ders: Yiyecekler,peynir,ірімшік,,,
+1,2. Ders: Yiyecekler,yumurta,жұмыртқа,,,
+1,2. Ders: Yiyecekler,et,ет,,,
+1,2. Ders: Yiyecekler,tavuk,тауық еті,,,
+1,2. Ders: Yiyecekler,balık,балық,,,
+1,2. Ders: Yiyecekler,pirinç,күріш,,,
+1,2. Ders: Yiyecekler,çorba,сорпа,,,
+1,2. Ders: Yiyecekler,tereyağı,сары май,,,
+1,2. Ders: Yiyecekler,meyve,жеміс,,,
+1,2. Ders: Yiyecekler,elma,алма,,,
+1,2. Ders: Yiyecekler,sebze,көкөніс,,,
+1,2. Ders: Yiyecekler,domates,қызанақ,,,
+1,2. Ders: Yiyecekler,patates,картоп,,,
+1,2. Ders: Yiyecekler,soğan,пияз,,,
+1,2. Ders: Ne kadar? Ölçüler,kilo,келі,,,
+1,2. Ders: Ne kadar? Ölçüler,yarım,жарты,,,
+1,2. Ders: Ne kadar? Ölçüler,şişe,бөтелке,,,
+1,2. Ders: Ne kadar? Ölçüler,paket,қорап,,,
+1,2. Ders: Ne kadar? Ölçüler,bardak,стақан,,,
+1,2. Ders: Ne kadar? Ölçüler,tane,дана,,,
+1,2. Ders: Para ve ödeme,para,ақша,,,
+1,2. Ders: Para ve ödeme,lira,лира,,,
+1,2. Ders: Para ve ödeme,kart,карта,,,
+1,2. Ders: Para ve ödeme,nakit,қолма-қол ақша,,,
+1,2. Ders: Para ve ödeme,fiyat,баға,,,
+1,2. Ders: Para ve ödeme,toplam,барлығы,,,
+1,2. Ders: Para ve ödeme,hesap,шот,,"kafede, restoranda",
+1,2. Ders: Para ve ödeme,para üstü,қайтарым ақша,,,
+1,2. Ders: Para ve ödeme,fiş,чек,,,
+1,2. Ders: Para ve ödeme,poşet,пакет,,,
+1,2. Ders: Para ve ödeme,indirim,жеңілдік,,"pazarda, çarşıda",
+1,2. Ders: Para ve ödeme,Bu ne kadar?,Бұл қанша тұрады?,,,
+1,2. Ders: Para ve ödeme,Kaç lira?,Қанша лира?,,,
+1,2. Ders: Para ve ödeme,"Hesap, lütfen","Шотты беріңізші, өтінемін",,,
+1,2. Ders: Para ve ödeme,Kart ile ödeyebilir miyim?,Картамен төлей аламын ба?,,,
+1,2. Ders: Nerede?,Tuz nerede?,Тұз қайда?,,,
+1,2. Ders: Nerede?,raf,сөре,,,
+1,2. Ders: Nerede?,sağ,оң жақ,,zıttı: sol,
+1,2. Ders: Nerede?,sol,сол жақ,,zıttı: sağ,
+1,2. Ders: Nerede?,burada,осында,,,
+1,2. Ders: Nerede?,orada,сонда,,,
+1,2. Ders: Nerede?,market,дүкен,,,
+1,2. Ders: Nerede?,pazar,базар,,,
+1,2. Ders: Ev ve odalar,ev,үй,,,
+1,2. Ders: Ev ve odalar,daire,пәтер,,,
+1,2. Ders: Ev ve odalar,oda,бөлме,,,
+1,2. Ders: Ev ve odalar,yatak odası,жатын бөлме,,,
+1,2. Ders: Ev ve odalar,salon,қонақ бөлме,,,
+1,2. Ders: Ev ve odalar,mutfak,ас үй,,,
+1,2. Ders: Ev ve odalar,banyo,жуынатын бөлме,,,
+1,2. Ders: Ev ve odalar,duş,душ,,,
+1,2. Ders: Ev ve odalar,tuvalet,әжетхана,,,
+1,2. Ders: Ev ve odalar,balkon,балкон,,,
+1,2. Ders: Ev ve odalar,asansör,лифт,,,
+1,2. Ders: Ev ve odalar,merdiven,баспалдақ,,,
+1,2. Ders: Kapı ve güvenlik,kapı,есік,,,
+1,2. Ders: Kapı ve güvenlik,anahtar,кілт,,,
+1,2. Ders: Kapı ve güvenlik,kilit,құлып,,,
+1,2. Ders: Kapı ve güvenlik,pencere,терезе,,,
+1,2. Ders: Telefon ve internet,telefon,телефон,,,
+1,2. Ders: Telefon ve internet,internet,интернет,,,
+1,2. Ders: Telefon ve internet,numara,нөмір,,,
+1,2. Ders: Telefon ve internet,şifre,құпиясөз,,,
+1,2. Ders: Telefon ve internet,şarj aleti,зарядтағыш,,,
+1,2. Ders: Ulaşım ve seyahat,bilet,билет,,,
+1,2. Ders: Ulaşım ve seyahat,uçak,ұшақ,,,
+1,2. Ders: Ulaşım ve seyahat,havalimanı,әуежай,,,
+1,2. Ders: Ulaşım ve seyahat,otobüs,автобус,,,
+1,2. Ders: Ulaşım ve seyahat,taksi,такси,,,
+1,2. Ders: Ulaşım ve seyahat,metro,метро,,,
+1,2. Ders: Ulaşım ve seyahat,yol,жол,,,
+1,2. Ders: Ulaşım ve seyahat,durak,аялдама,,,
+1,2. Ders: Ulaşım ve seyahat,bavul,чемодан,,,
+1,2. Ders: Ulaşım ve seyahat,pasaport,төлқұжат,,,
+1,2. Ders: Mevsimler,mevsim,жыл мезгілі,,,
+1,2. Ders: Mevsimler,ilkbahar,көктем,,,
+1,2. Ders: Mevsimler,yaz,жаз,,,
+1,2. Ders: Mevsimler,sonbahar,күз,,,
+1,2. Ders: Mevsimler,kış,қыс,,,
+1,2. Ders: Zıt kelimeler,ucuz,арзан,,zıttı: pahalı,
+1,2. Ders: Zıt kelimeler,pahalı,қымбат,,zıttı: ucuz,
+1,2. Ders: Zıt kelimeler,büyük,үлкен,,zıttı: küçük,
+1,2. Ders: Zıt kelimeler,küçük,кішкентай,,zıttı: büyük,
+1,2. Ders: Zıt kelimeler,açık,ашық,,zıttı: kapalı,
+1,2. Ders: Zıt kelimeler,kapalı,жабық,,zıttı: açık,
+1,2. Ders: Zıt kelimeler,sıcak,ыстық,,zıttı: soğuk,
+1,2. Ders: Zıt kelimeler,soğuk,суық,,zıttı: sıcak,
+1,2. Ders: Zıt kelimeler,yeni,жаңа,,zıttı: eski,
+1,2. Ders: Zıt kelimeler,eski,ескі,,zıttı: yeni,
+1,2. Ders: Zıt kelimeler,temiz,таза,,zıttı: kirli,
+1,2. Ders: Zıt kelimeler,kirli,кір,,zıttı: temiz,
+1,2. Ders: Zıt kelimeler,dolu,толы,,zıttı: boş,
+1,2. Ders: Zıt kelimeler,boş,бос (іші бос),,zıttı: dolu,
+1,1. Ders: Pratik konuşma,Merhaba! Nasılsınız?,Сәлеметсіз бе! Қалыңыз қалай?,,boşluk: Nasılsınız,EVET
+1,1. Ders: Pratik konuşma,"İyiyim, teşekkür ederim. Siz nasılsınız?","Жақсымын, рахмет. Сіз қалайсыз?",,boşluk: İyiyim,EVET
+1,1. Ders: Pratik konuşma,Ben de iyiyim. Adınız ne?,Мен де жақсымын. Атыңыз кім?,,boşluk: Adınız,EVET
+1,1. Ders: Pratik konuşma,Benim adım Murat. Sizin adınız ne?,Менің атым Мұрат. Сіздің атыңыз кім?,,boşluk: adım,EVET
+1,1. Ders: Pratik konuşma,Benim adım Dana. Nerelisiniz?,Менің атым Дана. Қай жерденсіз?,,boşluk: Nerelisiniz,EVET
+1,1. Ders: Pratik konuşma,Ben Moğolistanlıyım.,Мен моңғолиялықпын.,,boşluk: Moğolistanlıyım,EVET
+1,1. Ders: Pratik konuşma,Ne iş yapıyorsunuz?,Қандай жұмыс істейсіз?,,boşluk: iş,EVET
+1,1. Ders: Pratik konuşma,Ben garsonum.,Мен даяшымын.,,boşluk: garsonum,EVET
+1,1. Ders: Pratik konuşma,Memnun oldum. Görüşürüz!,Қуаныштымын. Көріскенше!,,boşluk: Memnun,EVET
+1,1. Ders: Pratik konuşma,Ben de memnun oldum. Görüşürüz!,Мен де қуаныштымын. Көріскенше!,,boşluk: oldum,EVET
+1,1. Ders: Cümleler,İyi günler!,Қайырлы күн!,,boşluk: İyi,EVET
+1,1. Ders: Cümleler,Hoş geldiniz! Hoş bulduk!,Қош келдіңіз! Қош көрдік!,,boşluk: bulduk,EVET
+1,1. Ders: Cümleler,Benim adım Ali.,Менің атым Әли.,,boşluk: adım,EVET
+1,1. Ders: Cümleler,Ben Moğolistan'dan geliyorum.,Моңғолиядан келе жатырмын.,,boşluk: Moğolistan'dan,EVET
+1,1. Ders: Cümleler,Memnun oldum.,Танысқаныма қуаныштымын.,,boşluk: oldum,EVET
+1,1. Ders: Cümleler,"Pardon, anlamadım.","Кешіріңіз, түсінбедім.",,boşluk: anlamadım,EVET
+1,1. Ders: Cümleler,Yavaş söyler misiniz?,Жай айтасыз ба?,,boşluk: Yavaş,EVET
+1,1. Ders: Cümleler,Teşekkür ederim. Rica ederim.,Рахмет. Оқасы жоқ.,,boşluk: Rica,EVET
+1,1. Ders: Cümleler,Kolay gelsin!,Іске сәт!,,boşluk: Kolay,EVET
+1,1. Ders: Cümleler,"Çok çalıştım, yorgunum.","Көп жұмыс істедім, шаршадым.",,boşluk: yorgunum,EVET
+1,1. Ders: Cümleler,"Yemek yemedim, açım.","Тамақ ішкен жоқпын, қарным аш.",,boşluk: açım,EVET
+1,1. Ders: Cümleler,"Yemek yedim, tokum.","Тамақ іштім, тоқпын.",,boşluk: tokum,EVET
+1,1. Ders: Cümleler,Annemin annesi benim ninem.,Анамның анасы – менің әжем.,,boşluk: ninem,EVET
+1,1. Ders: Cümleler,Babamın babası benim dedem.,Әкемнің әкесі – менің атам.,,boşluk: dedem,EVET
+1,1. Ders: Cümleler,Sabah günaydın deriz.,Таңертең «Қайырлы таң» дейміз.,,boşluk: günaydın,EVET
+1,2. Ders: Pratik konuşma,"Merhaba, kolay gelsin!","Сәлеметсіз бе, іске сәт!",,boşluk: gelsin,
+1,2. Ders: Pratik konuşma,"Sağ olun, hoş geldiniz!","Рахмет, қош келдіңіз!",,boşluk: geldiniz,
+1,2. Ders: Pratik konuşma,"Buyurun efendim, ne istiyorsunuz?","Мархабат, не қалайсыз?",,boşluk: istiyorsunuz,
+1,2. Ders: Pratik konuşma,Su var mı?,Су бар ма?,,boşluk: var,
+1,2. Ders: Pratik konuşma,"Evet, var. Kaç tane istiyorsunuz?","Иә, бар. Қанша дана керек?",,boşluk: Kaç,
+1,2. Ders: Pratik konuşma,İki tane. Fiyatı ne kadar?,Екі дана. Бағасы қанша?,,boşluk: tane,
+1,2. Ders: Pratik konuşma,Elli beş lira.,Елу бес лира.,,boşluk: lira,
+1,2. Ders: Pratik konuşma,Kartla ödeyebilir miyim?,Картамен төлей аламын ба?,,boşluk: Kartla,
+1,2. Ders: Pratik konuşma,"Buyurun, kartı okutabilirsiniz.","Мархабат, картаңызды тигізіңіз.",,boşluk: kartı,
+1,2. Ders: Pratik konuşma,"Teşekkür ederim, iyi günler!","Рахмет, қайырлы күн!",,boşluk: günler,
+1,2. Ders: Pratik konuşma,"İyi günler, yine bekleriz!","Қайырлы күн, тағы келіңіз!",,boşluk: bekleriz,
+1,2. Ders: Cümleler,"İki ekmek istiyorum, lütfen.","Екі нан беріңізші, өтінемін.",,boşluk: istiyorum,
+1,2. Ders: Cümleler,"Süt var mı? Hayır, yok.","Сүт бар ма? Жоқ, таусылды.",,boşluk: yok,
+1,2. Ders: Cümleler,Bu ne kadar?,Бұл қанша тұрады?,,boşluk: kadar,
+1,2. Ders: Cümleler,Toplam kaç lira?,Барлығы қанша лира?,,boşluk: kaç,
+1,2. Ders: Cümleler,Kart ile ödeyebilir miyim?,Картамен төлей аламын ба?,,boşluk: Kart,
+1,2. Ders: Cümleler,Tuz nerede? Şu rafta.,Тұз қайда? Ана сөреде.,,boşluk: nerede,
+1,2. Ders: Cümleler,Bir şişe su istiyorum.,Бір бөтелке су беріңізші.,,boşluk: şişe,
+1,2. Ders: Cümleler,Yarım kilo peynir istiyorum.,Жарты келі ірімшік беріңізші.,,boşluk: kilo,
+1,2. Ders: Cümleler,"Garson bey, hesap lütfen.","Даяшы мырза, шотты беріңізші.",,boşluk: hesap,
+1,2. Ders: Cümleler,"Beş, altı, yedi, sekiz.","Бес, алты, жеті, сегіз.",,boşluk: yedi,
+1,2. Ders: Cümleler,"Kırk, elli, altmış.","Қырық, елу, алпыс.",,boşluk: elli,
+1,2. Ders: Cümleler,Kapıyı anahtar ile açıyorum.,Есікті кілтпен ашамын.,,boşluk: anahtar,
+1,2. Ders: Cümleler,Yemeği mutfakta yapıyorum.,Тамақты ас үйде жасаймын.,,boşluk: mutfakta,
+1,2. Ders: Cümleler,Otobüsü durakta bekliyorum.,Автобусты аялдамада күтемін.,,boşluk: durakta,
+1,2. Ders: Cümleler,"Kış soğuk, yaz sıcak.","Қыс суық, жаз ыстық.",,boşluk: sıcak,
+1,2. Ders: Cümleler,"Bu pahalı, şu ucuz.","Мынау қымбат, анау арзан.",,boşluk: ucuz,
