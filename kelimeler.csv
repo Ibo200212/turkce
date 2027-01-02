@@ -45,11 +45,11 @@
 1,1. Ders: Meslekler,garson,даяшы,,,EVET
 1,1. Ders: Meslekler,aşçı,аспаз,,,EVET
 1,1. Ders: Meslekler,temizlik görevlisi,тазалаушы,,,EVET
-1,1. Ders: Meslekler,öğrenci,оқушы,,,EVET
+1,1. Ders: Meslekler,öğrenci,"оқушы, студент",,,EVET
 1,1. Ders: Meslekler,öğretmen,мұғалім,,,EVET
 1,1. Ders: Meslekler,şoför,жүргізуші,,,EVET
 1,1. Ders: Meslekler,müdür,басшы,,,EVET
-1,1. Ders: Meslekler,müşteri,клиент,,,EVET
+1,1. Ders: Kişiler,müşteri,қонақ (клиент),,,EVET
 1,1. Ders: Hal ve duygu,iyi,жақсы,,zıttı: kötü,EVET
 1,1. Ders: Hal ve duygu,kötü,жаман,,zıttı: iyi,EVET
 1,1. Ders: Hal ve duygu,mutlu,бақытты,,zıttı: üzgün,EVET
