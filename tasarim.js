@@ -1,6 +1,6 @@
 // Türkçe Öğreniyorum: ders ders görünüm. bosluk.js dosyasından sonra yüklenir.
 const DERSLER = [null, ['Tanışma', 'Танысу'], ['Alışveriş ve sayılar', 'Сауда және сандар'], ['Aile ve yaş', 'Отбасы және жас'], ['Saat ve günler', 'Сағат пен күндер'],
-  ['Yol ve ulaşım', 'Жол және көлік'], ['Sağlık ve acil durum', 'Денсаулық және жедел көмек'], ['Otelde iş', 'Қонақүйдегі жұмыс'], ['Müşteriyle konuşma', 'Қонақпен сөйлесу']];
+  ['Yol ve ulaşım', 'Жол және көлік'], ['Sağlık ve acil durum', 'Денсаулық және жедел көмек'], ['Resmî işler', 'Ресми істер'], ['Otelde iş', 'Қонақүйдегі жұмыс'], ['Müşteriyle konuşma', 'Қонақпен сөйлесу']];
 const dersNo = (konu) => { const m = /^(\d+)\.\s*Ders:?\s*/.exec(konu); return m ? +m[1] : 0; };
 const konuAdi = (konu) => konu.replace(/^\d+\.\s*Ders:?\s*/, '');
 const bilinenSayi = (g) => { const b = depo.al(ilerlemeAnahtari(g.konu), {}); return g.kelimeler.filter(k => b[k.tr]).length; };
